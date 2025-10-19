@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Netsignal</title>
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+    <body>
+        <div class="window">
+            <div class="title-bar">
+                <div class="win-ico"></div>
+                <span style="margin-left:5px;">Netsignal</span>
+                <div class="win-ctrls">
+                    <div class="win-btn">_</div> <!-- USE AN ICON LIBRARY AT SOME POINT! -->
+                    <div class="win-btn">□</div>
+                    <div class="win-btn close">x</div>
+                </div>
+            </div>
+            <div class="menu-bar">
+                <div class="menu-itm">About</div>
+            </div>
+            <div class="main-ctn">
+                <div class="ch-area">
+                    <div class="info-banner">
+                        To: &lt;recipients using Netsignal on this network&gt;
+                    </div>
+                    <div class="ch-dsp" id="ch-dsp">
+                        <div class="sec-warning">
+                            <div class="warn-icon"></div>
+                            <div>Don't give out personal information whilst in a Netsignal conversation.</div>
+                        </div>
+                    </div>
+                    <div id="typing-indicator" style="display:none;padding:5px 10px;font-size:11px;background:#F5F5F5;border-top:1px solid #D3D3D3;"></div>
+                    <div id="emo-pick" class="emo-pick">
+                        <div class="emo-bar">
+                            <span>Select emoticon</span>
+                            <span class="emo-close" onclick="closeEmo()">x</span>
+                        </div>
+                        <div class="emo-cats">
+                            <div class="cat-btn active" data-cat="smileys">😀</div>
+                            <div class="cat-btn" data-cat="gestures">👋</div>
+                            <div class="cat-btn" data-cat="animals">🐶</div>
+                            <div class="cat-btn" data-cat="food">🍎</div>
+                            <div class="cat-btn" data-cat="activities">⚽</div>
+                            <div class="cat-btn" data-cat="objects">💻</div>
+                            <div class="cat-btn" data-cat="symbols">❤️</div>
+                        </div>
+                        <div class="emo-srch">
+                            <input type="text" id="emo-srch-inp" placeholder="Search for emoticons...">
+                        </div>
+                        <div class="emo-grid" id="emo-grid"></div>
+                    </div>
+                    <div id="font-pick" class="font-pick">
+                        <div class="font-bar">
+                            <span>Text formatting</span>
+                            <span class="font-close" onclick="closeFont()">x</span>
+                        </div>
+                        <div class="font-content">
+                            <div class="font-section">
+                                <div class="font-label">Font family</div>
+                                <div class="font-fam-grid" id="font-fam-grid"></div>
+                            </div>
+                            <div class="font-section">
+                                <div class="font-label">Font Size</div>
+                                <div class="font-size-grid" id="font-size-grid"></div>
+                            </div>
+                            <div class="font-section">
+                                <div class="font-label">Text colour</div>
+                                <div class="colour-palette" id="colour-palette"></div>
+                            </div>
+                            <div class="font-section">
+                                <div class="font-label">Text Style</div>
+                                    <div class="style-toggles">
+                                    <div class="style-toggle" data-style="bold"><b>Bold</b></div>
+                                    <div class="style-toggle" data-style="italic"><i>Italic</i></div>
+                                    <div class="style-toggle" data-style="underline"><u>Underline</u></div>
+                                    <div class="style-toggle" data-style="strikethrough"><s>Strike</s></div>
+                                </div>
+                            </div>
+                            <div class="font-section">
+                                <div class="font-label">Text Effects</div>
+                                <div class="effect-toggles">
+                                    <div class="effect-toggle" data-effect="shadow">Shadow</div>
+                                    <div class="effect-toggle" data-effect="glow">Glow</div>
+                                    <div class="effect-toggle" data-effect="outline">Outline</div>
+                                </div>
+                            </div>
+                            <div class="font-section">
+                                <div class="font-label">Preview</div>
+                                <div class="font-prev" id="font-prev">Sample text</div>
+                            </div>
+                            <button class="reset-btn" onclick="resetFormatting()">Reset formatting</button>
+                        </div>
+                    </div>
+                    <div class="inp-area">
+                        <div class="toolbar">
+                            <div class="toolbar-btn" id="font-btn">
+                                <span style="font-weight:bold;font-family:serif;">A</span>
+                                <span>Font</span>
+                            </div>
+                            <div class="toolbar-btn">
+                                <span>👋</span>
+                                <span>Emoticons</span>
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <textarea id="msgInput" placeholder=""></textarea>
+                            <button class="send-btn">Send</button>
+                            <div style="clear:both;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar">
+                    <div class="sidebar-sec">
+                        <div class="sidebar-title">Network status</div>
+                        <div class="sidebar-title">Active users: null</div>
+                    </div>
+                    <div class="sidebar-sec">
+                        <div class="sidebar-title">Online users:</div>
+                        <div id="user-list"></div>
+                    </div>
+                    <div class="sidebar-sec">
+                        <div class="sidebar-title">I want to...</div>
+                        <div class="sidebar-link" onclick="showMsgHistory()">View message history</div>
+                    </div>
+                    <div class="sidebar-sec">
+                        <div class="sidebar-title">Status</div>
+                        <div class="sidebar-link">
+                            <select id="status-selector" style="font-family:'ms-sans-serif';font-size:11px;background:white;border:1px solid #7F9DB9;padding:2px;">
+                                <option value="online">🟢 online</option>
+                                <option value="away">🟡 away</option>
+                                <option value="busy">🔴 busy</option>
+                                <option value="invisible">⚫ invisible</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="file-input" style="display:none;">
+        <div id="history-thing" class="history-thing">
+            <div class="hist-cont">
+                <div class="hist-tb">
+                    <span>Message history</span>
+                    <span class="hist-close" onclick="closeThing()">x</span>
+                </div>
+                <div id="hist-list" class="history-list"></div>
+            </div>
+        </div>
+    </body>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./client.js"></script>
+</html>
